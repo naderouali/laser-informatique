@@ -1,0 +1,26 @@
+# General
+.DS_Store
+node_modules/
+
+# Laravel typical ignores (when src exists)
+src/vendor/
+src/node_modules/
+src/public/storage
+src/storage/*.key
+src/storage/app/public
+src/storage/framework/cache/data
+src/storage/logs/*.log
+src/bootstrap/cache/*.php
+src/.env
+src/.env.*
+src/.phpunit.result.cache
+src/phpunit.xml
+
+# Composer
+composer.lock
+
+# IDE
+.vscode/
+.idea/
+
+

@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "Laser Order Management API",
+    "description": "Complete Postman collection for testing the Laser Order Management API. Import this collection and update the AUTH_TOKEN variable if authentication is enabled.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "url": {"raw": "http://localhost/laser-order-management/src/public/", "protocol": "http", "host": ["localhost"], "path": ["laser-order-management","src","public",""]}
+      }
+    },
+    {
+      "name": "List products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{AUTH_TOKEN}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "url": {"raw": "http://localhost/laser-order-management/src/public/api/products", "protocol": "http", "host": ["localhost"], "path": ["laser-order-management","src","public","api","products"]}
+      }
+    },
+    {
+      "name": "Create product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{AUTH_TOKEN}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Laser Cutter Pro X1\",\n  \"price\": 2499.99\n}"},
+        "url": {"raw": "http://localhost/laser-order-management/src/public/api/products", "protocol": "http", "host": ["localhost"], "path": ["laser-order-management","src","public","api","products"]}
+      }
+    },
+    {
+      "name": "Create product (Laser Engraver)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{AUTH_TOKEN}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Laser Engraver Deluxe\",\n  \"price\": 899.99\n}"},
+        "url": {"raw": "http://localhost/laser-order-management/src/public/api/products", "protocol": "http", "host": ["localhost"], "path": ["laser-order-management","src","public","api","products"]}
+      }
+    },
+    {
+      "name": "List orders",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{AUTH_TOKEN}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "url": {"raw": "http://localhost/laser-order-management/src/public/api/orders", "protocol": "http", "host": ["localhost"], "path": ["laser-order-management","src","public","api","orders"]}
+      }
+    },
+    {
+      "name": "Create order (single product)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{AUTH_TOKEN}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"products\": [1]\n}"},
+        "url": {"raw": "http://localhost/laser-order-management/src/public/api/orders", "protocol": "http", "host": ["localhost"], "path": ["laser-order-management","src","public","api","orders"]}
+      }
+    },
+    {
+      "name": "Create order (multiple products)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{AUTH_TOKEN}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"products\": [1, 2]\n}"},
+        "url": {"raw": "http://localhost/laser-order-management/src/public/api/orders", "protocol": "http", "host": ["localhost"], "path": ["laser-order-management","src","public","api","orders"]}
+      }
+    }
+  ],
+  "variable": [
+    {"key": "AUTH_TOKEN", "value": "secret_dev_token", "description": "Set this to your authentication token if enabled in .env"}
+  ]
+}
+
+
